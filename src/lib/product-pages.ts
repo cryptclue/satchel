@@ -21,11 +21,13 @@ export const productPages = {
     summary: 'your domain. its address. a familiar way to reach an agent, with the same identity behind every message.',
     status: 'product direction · provisioning not connected',
     features: [
-      ['custom-domain provisioning', 'give an agent an address on your domain. domain ownership, dns records and provider setup belong in the provisioning flow.'],
+      ['dedicated inboxes on your domain', 'give each agent its own inbox on your custom domain, or on a subdomain kept just for agents. domain ownership, dns records and provider setup belong in the provisioning flow.'],
       ['domain-wide reputation', 'treat deliverability as a shared domain concern: authentication, bounce handling and sending health, not an isolated score for each agent.'],
-      ['aliases, assigned to agents', 'route role addresses like research@ or operations@ to the right agent while keeping a clear primary identity.'],
+      ['alternate inbox aliases', 'give one inbox several addresses. role names like research@ or operations@ land with the right agent while it keeps a clear primary identity.'],
+      ['email forwarding', 'forward incoming mail to an owner, a teammate or another inbox, by rule or for every message, so nothing sits unseen with the agent.'],
+      ['custom relay addresses', 'hand out a relay address in place of the real one. mail passes through to the agent, and a relay can be switched off without changing its inbox.'],
       ['scheduled emails', 'prepare a message now and send it at the intended time. the planned flow includes a review step before a message leaves.'],
-      ['custom email signatures', 'keep the agent’s name, role and contact details consistent, with a signature set for its identity.'],
+      ['white-label signatures', 'set a custom signature with the agent’s name, role and contact details under your own brand, with no agentry mark on the messages it sends.'],
       ['one conversation history', 'connect incoming mail and outgoing replies to the same agent. threaded history is part of the planned inbox experience.'],
     ],
     note: 'sample inbox only. no domain is provisioned and no messages are sent from this site.',
@@ -115,3 +117,33 @@ export const productPages = {
     note: 'sample browser session only. no remote browser is attached and no website actions are executed.',
   },
 } as const;
+
+export const environmentGroups = [
+  {
+    id: 'use', label: 'ways to work', title: 'browser, computer, phone.',
+    summary: 'three surfaces an agent can operate the way a person would: looking at the screen, then clicking, typing and tapping.',
+    items: [
+      { title: 'browser use', description: 'open pages, navigate, fill forms and read results inside a browser profile the agent owns, so cookies and approved logins stay with it.', to: '/browser', linkLabel: 'agent browser' },
+      { title: 'computer use', description: 'drive a full desktop through screenshots, pointer and keyboard, including through vercel computer use. the machine keeps its files and apps between tasks.', to: '/device/computer', linkLabel: 'agent computer' },
+      { title: 'phone use', description: 'install apps, tap, type and read the screen of an android device through adb, with a visible device stream for the person watching.', to: '/device/mobile', linkLabel: 'agent mobile' },
+    ],
+  },
+  {
+    id: 'isolation', label: 'isolation environments', title: 'the boundary underneath.',
+    summary: 'where the work runs matters as much as what runs. each boundary trades startup time, compatibility and separation differently.',
+    items: [
+      { title: 'durable isolates', description: 'lightweight javascript execution that starts fast and keeps its state in durable storage. suited to small, long-lived agent logic rather than a full operating system.', to: '/device/isolation', linkLabel: 'agent isolation' },
+      { title: 'containers', description: 'a familiar linux environment for tools and scripts, disposable for a short task or backed by a volume when files should stay. containers share the host kernel.' },
+      { title: 'gvisor', description: 'a userspace kernel between the container and the host, for running less trusted work with a stronger boundary. compatibility and speed depend on the workload.' },
+    ],
+  },
+  {
+    id: 'emulators', label: 'emulators', title: 'a device without the hardware.',
+    summary: 'when the work needs a device the host does not have, an emulator stands in for it.',
+    items: [
+      { title: 'android emulators', description: 'a virtual android phone or tablet with a pinned image, so an agent returns to the same apps, accounts and device profile.', to: '/device/mobile', linkLabel: 'agent mobile' },
+      { title: 'system emulation', description: 'a whole machine emulated in software, for running an operating system or processor type that differs from the host.' },
+      { title: 'paired with a computer', description: 'an emulated phone can sit beside the agent’s computer as a sidecar, for the logins and approvals that only happen on a phone.' },
+    ],
+  },
+] as const;

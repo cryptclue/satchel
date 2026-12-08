@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BrowserRouteImport } from './routes/browser'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DeviceRouteImport } from './routes/device'
+import { Route as EnvironmentsRouteImport } from './routes/environments'
 import { Route as FinanceRouteImport } from './routes/finance'
 import { Route as IdkitRouteImport } from './routes/idkit'
 import { Route as ContactA2aRouteImport } from './routes/contact_.a2a'
@@ -40,6 +41,11 @@ const ContactRoute = ContactRouteImport.update({
 const DeviceRoute = DeviceRouteImport.update({
   id: '/device',
   path: '/device',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnvironmentsRoute = EnvironmentsRouteImport.update({
+  id: '/environments',
+  path: '/environments',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FinanceRoute = FinanceRouteImport.update({
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/browser': typeof BrowserRoute
   '/contact': typeof ContactRoute
   '/device': typeof DeviceRoute
+  '/environments': typeof EnvironmentsRoute
   '/finance': typeof FinanceRoute
   '/idkit': typeof IdkitRoute
   '/contact/a2a': typeof ContactA2aRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/browser': typeof BrowserRoute
   '/contact': typeof ContactRoute
   '/device': typeof DeviceRoute
+  '/environments': typeof EnvironmentsRoute
   '/finance': typeof FinanceRoute
   '/idkit': typeof IdkitRoute
   '/contact/a2a': typeof ContactA2aRoute
@@ -117,6 +125,7 @@ export interface FileRoutesById {
   '/browser': typeof BrowserRoute
   '/contact': typeof ContactRoute
   '/device': typeof DeviceRoute
+  '/environments': typeof EnvironmentsRoute
   '/finance': typeof FinanceRoute
   '/idkit': typeof IdkitRoute
   '/contact_/a2a': typeof ContactA2aRoute
@@ -133,6 +142,7 @@ export interface FileRouteTypes {
     | '/browser'
     | '/contact'
     | '/device'
+    | '/environments'
     | '/finance'
     | '/idkit'
     | '/contact/a2a'
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
     | '/browser'
     | '/contact'
     | '/device'
+    | '/environments'
     | '/finance'
     | '/idkit'
     | '/contact/a2a'
@@ -161,6 +172,7 @@ export interface FileRouteTypes {
     | '/browser'
     | '/contact'
     | '/device'
+    | '/environments'
     | '/finance'
     | '/idkit'
     | '/contact_/a2a'
@@ -176,6 +188,7 @@ export interface RootRouteChildren {
   BrowserRoute: typeof BrowserRoute
   ContactRoute: typeof ContactRoute
   DeviceRoute: typeof DeviceRoute
+  EnvironmentsRoute: typeof EnvironmentsRoute
   FinanceRoute: typeof FinanceRoute
   IdkitRoute: typeof IdkitRoute
   ContactA2aRoute: typeof ContactA2aRoute
@@ -214,6 +227,13 @@ declare module '@tanstack/react-router' {
       path: '/device'
       fullPath: '/device'
       preLoaderRoute: typeof DeviceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/environments': {
+      id: '/environments'
+      path: '/environments'
+      fullPath: '/environments'
+      preLoaderRoute: typeof EnvironmentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/finance': {
@@ -280,6 +300,7 @@ const rootRouteChildren: RootRouteChildren = {
   BrowserRoute: BrowserRoute,
   ContactRoute: ContactRoute,
   DeviceRoute: DeviceRoute,
+  EnvironmentsRoute: EnvironmentsRoute,
   FinanceRoute: FinanceRoute,
   IdkitRoute: IdkitRoute,
   ContactA2aRoute: ContactA2aRoute,

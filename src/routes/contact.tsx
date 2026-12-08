@@ -19,6 +19,17 @@ export const Route = createFileRoute("/contact")({
   }),
 });
 
+const contactFeatures = [
+  [
+    "cross-channel consistency",
+    "the agent remembers the person, not the thread. email, phone calls, texts and whatsapp from the same person are kept as one relationship, so it picks up where you left off on whichever channel you use next.",
+  ],
+  [
+    "concurrency",
+    "channels work at the same time. stay on a call and text a photo to the same number: the agent sees the image as it arrives, reads it with computer vision and uses it in the conversation you are already having.",
+  ],
+] as const;
+
 function ContactPage() {
   return (
     <AgentryFrame>
@@ -79,6 +90,26 @@ function ContactPage() {
               <span>not a live connection</span>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section className="capability-section">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">[ features ]</p>
+              <h2 className="section-title">one conversation, wherever it happens.</h2>
+            </div>
+          </div>
+          <div className="capability-grid">
+            {contactFeatures.map(([title, description], index) => (
+              <article key={title}>
+                <span className="capability-number">0{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

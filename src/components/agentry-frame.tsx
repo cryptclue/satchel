@@ -11,6 +11,7 @@ const navigation = [
   { label: "contact", to: "/contact" },
   { label: "device", to: "/device" },
   { label: "browser", to: "/browser" },
+  { label: "environments", to: "/environments" },
   { label: "finance", to: "/finance" },
 ] as const;
 
@@ -80,7 +81,7 @@ export function AgentryFrame({ children }: { children: ReactNode }) {
         </div>
         <div className="container footer-directory">
           {(['contact', 'device'] as const).map((group) => <nav key={group} aria-label={`${group} directory`}><span>[ {group} ]</span>{productLinks[group].map((item) => <Link key={item.to} to={item.to}>{item.label}<ArrowUpRight aria-hidden="true" /></Link>)}</nav>)}
-          <nav aria-label="identity directory"><span>[ agentry ]</span><Link to="/idkit">id kit<ArrowUpRight aria-hidden="true" /></Link><Link to="/finance">finance / coming soon<ArrowUpRight aria-hidden="true" /></Link></nav>
+          <nav aria-label="identity directory"><span>[ agentry ]</span><Link to="/idkit">id kit<ArrowUpRight aria-hidden="true" /></Link><Link to="/environments">environments<ArrowUpRight aria-hidden="true" /></Link><Link to="/finance">finance / coming soon<ArrowUpRight aria-hidden="true" /></Link></nav>
         </div>
       </HalftoneWordmarkFooter>
     </div>
