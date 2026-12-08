@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BrowserRouteImport } from './routes/browser'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DeviceRouteImport } from './routes/device'
+import { Route as FinanceRouteImport } from './routes/finance'
+import { Route as IdkitRouteImport } from './routes/idkit'
+import { Route as ContactA2aRouteImport } from './routes/contact_.a2a'
+import { Route as ContactEmailRouteImport } from './routes/contact_.email'
+import { Route as ContactPhoneNumberRouteImport } from './routes/contact_.phone-number'
+import { Route as DeviceComputerRouteImport } from './routes/device_.computer'
+import { Route as DeviceIsolationRouteImport } from './routes/device_.isolation'
+import { Route as DeviceMobileRouteImport } from './routes/device_.mobile'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BrowserRoute = BrowserRouteImport.update({
+  id: '/browser',
+  path: '/browser',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeviceRoute = DeviceRouteImport.update({
+  id: '/device',
+  path: '/device',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinanceRoute = FinanceRouteImport.update({
+  id: '/finance',
+  path: '/finance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IdkitRoute = IdkitRouteImport.update({
+  id: '/idkit',
+  path: '/idkit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactA2aRoute = ContactA2aRouteImport.update({
+  id: '/contact_/a2a',
+  path: '/contact/a2a',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactEmailRoute = ContactEmailRouteImport.update({
+  id: '/contact_/email',
+  path: '/contact/email',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactPhoneNumberRoute = ContactPhoneNumberRouteImport.update({
+  id: '/contact_/phone-number',
+  path: '/contact/phone-number',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeviceComputerRoute = DeviceComputerRouteImport.update({
+  id: '/device_/computer',
+  path: '/device/computer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeviceIsolationRoute = DeviceIsolationRouteImport.update({
+  id: '/device_/isolation',
+  path: '/device/isolation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeviceMobileRoute = DeviceMobileRouteImport.update({
+  id: '/device_/mobile',
+  path: '/device/mobile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/browser': typeof BrowserRoute
+  '/contact': typeof ContactRoute
+  '/device': typeof DeviceRoute
+  '/finance': typeof FinanceRoute
+  '/idkit': typeof IdkitRoute
+  '/contact/a2a': typeof ContactA2aRoute
+  '/contact/email': typeof ContactEmailRoute
+  '/contact/phone-number': typeof ContactPhoneNumberRoute
+  '/device/computer': typeof DeviceComputerRoute
+  '/device/isolation': typeof DeviceIsolationRoute
+  '/device/mobile': typeof DeviceMobileRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/browser': typeof BrowserRoute
+  '/contact': typeof ContactRoute
+  '/device': typeof DeviceRoute
+  '/finance': typeof FinanceRoute
+  '/idkit': typeof IdkitRoute
+  '/contact/a2a': typeof ContactA2aRoute
+  '/contact/email': typeof ContactEmailRoute
+  '/contact/phone-number': typeof ContactPhoneNumberRoute
+  '/device/computer': typeof DeviceComputerRoute
+  '/device/isolation': typeof DeviceIsolationRoute
+  '/device/mobile': typeof DeviceMobileRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/browser': typeof BrowserRoute
+  '/contact': typeof ContactRoute
+  '/device': typeof DeviceRoute
+  '/finance': typeof FinanceRoute
+  '/idkit': typeof IdkitRoute
+  '/contact_/a2a': typeof ContactA2aRoute
+  '/contact_/email': typeof ContactEmailRoute
+  '/contact_/phone-number': typeof ContactPhoneNumberRoute
+  '/device_/computer': typeof DeviceComputerRoute
+  '/device_/isolation': typeof DeviceIsolationRoute
+  '/device_/mobile': typeof DeviceMobileRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/browser'
+    | '/contact'
+    | '/device'
+    | '/finance'
+    | '/idkit'
+    | '/contact/a2a'
+    | '/contact/email'
+    | '/contact/phone-number'
+    | '/device/computer'
+    | '/device/isolation'
+    | '/device/mobile'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/browser'
+    | '/contact'
+    | '/device'
+    | '/finance'
+    | '/idkit'
+    | '/contact/a2a'
+    | '/contact/email'
+    | '/contact/phone-number'
+    | '/device/computer'
+    | '/device/isolation'
+    | '/device/mobile'
+  id:
+    | '__root__'
+    | '/'
+    | '/browser'
+    | '/contact'
+    | '/device'
+    | '/finance'
+    | '/idkit'
+    | '/contact_/a2a'
+    | '/contact_/email'
+    | '/contact_/phone-number'
+    | '/device_/computer'
+    | '/device_/isolation'
+    | '/device_/mobile'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BrowserRoute: typeof BrowserRoute
+  ContactRoute: typeof ContactRoute
+  DeviceRoute: typeof DeviceRoute
+  FinanceRoute: typeof FinanceRoute
+  IdkitRoute: typeof IdkitRoute
+  ContactA2aRoute: typeof ContactA2aRoute
+  ContactEmailRoute: typeof ContactEmailRoute
+  ContactPhoneNumberRoute: typeof ContactPhoneNumberRoute
+  DeviceComputerRoute: typeof DeviceComputerRoute
+  DeviceIsolationRoute: typeof DeviceIsolationRoute
+  DeviceMobileRoute: typeof DeviceMobileRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/browser': {
+      id: '/browser'
+      path: '/browser'
+      fullPath: '/browser'
+      preLoaderRoute: typeof BrowserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device': {
+      id: '/device'
+      path: '/device'
+      fullPath: '/device'
+      preLoaderRoute: typeof DeviceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finance': {
+      id: '/finance'
+      path: '/finance'
+      fullPath: '/finance'
+      preLoaderRoute: typeof FinanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/idkit': {
+      id: '/idkit'
+      path: '/idkit'
+      fullPath: '/idkit'
+      preLoaderRoute: typeof IdkitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact_/a2a': {
+      id: '/contact_/a2a'
+      path: '/contact/a2a'
+      fullPath: '/contact/a2a'
+      preLoaderRoute: typeof ContactA2aRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact_/email': {
+      id: '/contact_/email'
+      path: '/contact/email'
+      fullPath: '/contact/email'
+      preLoaderRoute: typeof ContactEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact_/phone-number': {
+      id: '/contact_/phone-number'
+      path: '/contact/phone-number'
+      fullPath: '/contact/phone-number'
+      preLoaderRoute: typeof ContactPhoneNumberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_/computer': {
+      id: '/device_/computer'
+      path: '/device/computer'
+      fullPath: '/device/computer'
+      preLoaderRoute: typeof DeviceComputerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_/isolation': {
+      id: '/device_/isolation'
+      path: '/device/isolation'
+      fullPath: '/device/isolation'
+      preLoaderRoute: typeof DeviceIsolationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_/mobile': {
+      id: '/device_/mobile'
+      path: '/device/mobile'
+      fullPath: '/device/mobile'
+      preLoaderRoute: typeof DeviceMobileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BrowserRoute: BrowserRoute,
+  ContactRoute: ContactRoute,
+  DeviceRoute: DeviceRoute,
+  FinanceRoute: FinanceRoute,
+  IdkitRoute: IdkitRoute,
+  ContactA2aRoute: ContactA2aRoute,
+  ContactEmailRoute: ContactEmailRoute,
+  ContactPhoneNumberRoute: ContactPhoneNumberRoute,
+  DeviceComputerRoute: DeviceComputerRoute,
+  DeviceIsolationRoute: DeviceIsolationRoute,
+  DeviceMobileRoute: DeviceMobileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

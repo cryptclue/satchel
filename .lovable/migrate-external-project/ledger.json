@@ -1,0 +1,4 @@
+[
+ {"capability":"code (pages, shared frame, styles, glyph effect)","source":"code archive","outcome":"migrate","status":"verified","next_action":"none"},
+ {"capability":"schema / records / auth / storage / providers / endpoints / schedules / secrets","source":"code archive","outcome":"none detected","status":"verified","next_action":"none"}
+]

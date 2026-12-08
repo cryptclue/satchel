@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Build public pages as file-based route leaves inside a shared site frame, with route-specific metadata colocated in each leaf; this keeps navigation and page identity consistent.
+
+load the homescreen glyph-card script only after hydration, because it defines browser-only custom elements that must stay outside the server-rendered module graph.
+
+Keep product content and typed directory links in a browser-safe data module and render detail pages with a shared product presentation; this keeps capability wording and navigation consistent without connecting demo controls to live services.
+
+Use trailing-underscore route filenames for standalone contact and device detail leaves; this preserves existing overview URLs without nesting detail content inside an overview.
+
+Render the site footer through the halftone wordmark component, passing page links in as children and reading dot colors from theme tokens; this keeps the canvas effect router-free and on-palette.
