@@ -2350,3 +2350,7 @@ body {
 .environment-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font: 11px var(--font-mono); color: var(--color-foreground); }
 .environment-link svg { width: 12px; height: 12px; color: var(--color-muted-foreground); }
 .environment-link:hover { color: var(--color-signal); }
+
+/* contact add-ons: a second heading and a requirement chip inside the capability grid. */
+.addon-subheading { margin-top: 56px; }
+.addon-chip { display: inline-block; margin-top: 12px; color: var(--color-amber); border-color: color-mix(in oklch, var(--color-amber) 45%, transparent); }

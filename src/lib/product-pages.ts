@@ -34,17 +34,15 @@ export const productPages = {
   },
   'phone-number': {
     group: 'contact', label: 'agent phone number', title: 'one number. more ways in.',
-    summary: 'a dedicated line for voice and messages. the heyphony-inspired direction brings the conversation back to one agent, whichever channel you use.',
+    summary: 'a dedicated line for calls, voicemail and sms. the heyphony-inspired direction brings the conversation back to one agent, whichever way you reach it.',
     status: 'product direction · channels not connected',
     features: [
       ['incoming + outgoing voice', 'a line for answering calls and placing calls, with call history and the agent identity attached to both directions.'],
       ['voicemail', 'missed calls should leave a message, not a dead end. recordings and transcripts are part of the intended voice inbox.'],
       ['sms', 'short messages and replies tied to the same number, subject to carrier coverage and messaging registration.'],
-      ['whatsapp', 'link the same number where supported. whatsapp requires its own registration and provider approval; a voice number alone does not activate it.'],
-      ['signal + telegram', 'the same-number identity is the goal, with separate app accounts and device sessions. support depends on each service’s requirements.'],
-      ['one contact identity', 'voice, voicemail and app conversations belong to the same agent profile. each channel keeps its own setup and permissions.'],
+      ['one contact identity', 'voice, voicemail and sms belong to the same agent profile. messaging apps are added separately as add-ons, from the contact page.'],
     ],
-    note: 'sample number only. calls, sms and messaging apps are not connected. channel availability is not guaranteed.',
+    note: 'sample number only. calls and sms are not connected. channel availability is not guaranteed.',
   },
   a2a: {
     group: 'contact', label: 'agent-to-agent', title: 'a direct line between agents.',
