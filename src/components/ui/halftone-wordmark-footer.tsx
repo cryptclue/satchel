@@ -58,7 +58,8 @@ export default function HalftoneWordmarkFooter({
     const warmColor = tokenAsRgb(probeContext, "--amber", [250, 179, 135]);
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fontFamily = getComputedStyle(footer).fontFamily || "sans-serif";
+    // the wordmark is set in the same pixel display face as the page headings.
+    const fontFamily = getComputedStyle(canvas).fontFamily || "monospace";
     const pointer = { x: 0, y: 0, active: false };
     let dots: Dot[] = [];
     let rings: Ring[] = [];
@@ -145,7 +146,7 @@ export default function HalftoneWordmarkFooter({
       width = canvas.parentElement?.clientWidth ?? 0;
       if (width === 0) return;
       const gap = width < 640 ? 4 : width < 1100 ? 6 : 7;
-      const font = (size: number) => `800 ${size}px ${fontFamily}`;
+      const font = (size: number) => `400 ${size}px ${fontFamily}`;
 
       context.font = font(100);
       const measured = context.measureText(wordmark);
@@ -217,7 +218,7 @@ export default function HalftoneWordmarkFooter({
     const resizeObserver = new ResizeObserver(build);
     if (canvas.parentElement) resizeObserver.observe(canvas.parentElement);
     // the word is measured again once the web font arrives, since its widths differ from the fallback's.
-    void document.fonts.load(`800 100px ${fontFamily}`, wordmark).then(build, build);
+    void document.fonts.load(`400 100px ${fontFamily}`, wordmark).then(build, build);
     build();
 
     return () => {

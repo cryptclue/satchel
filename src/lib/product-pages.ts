@@ -4,6 +4,7 @@ export const productLinks = {
     { label: 'overview', to: '/contact' },
     { label: 'email', to: '/contact/email' },
     { label: 'phone number', to: '/contact/phone-number' },
+    { label: 'socials', to: '/contact/socials' },
     { label: 'a2a', to: '/contact/a2a' },
   ],
   device: [
@@ -40,7 +41,7 @@ export const productPages = {
       ['incoming + outgoing voice', 'a line for answering calls and placing calls, with call history and the agent identity attached to both directions.'],
       ['voicemail', 'missed calls should leave a message, not a dead end. recordings and transcripts are part of the intended voice inbox.'],
       ['sms', 'short messages and replies tied to the same number, subject to carrier coverage and messaging registration.'],
-      ['one contact identity', 'voice, voicemail and sms belong to the same agent profile. messaging apps are added separately as add-ons, from the contact page.'],
+      ['one contact identity', 'voice, voicemail and sms belong to the same agent profile. messaging apps are added separately, under socials.'],
     ],
     note: 'sample number only. calls and sms are not connected. channel availability is not guaranteed.',
   },

@@ -26,6 +26,24 @@ export const Route = createFileRoute("/")({
   }),
 });
 
+const arena = [
+  { label: "identity", title: "who it is", to: "/idkit", description: "a name, an agent id and a dedicated aasn that every other piece points back to." },
+  { label: "reach", title: "how to reach it", to: "/contact", description: "its own inbox, phone number and a2a address, so people and other agents can find it." },
+  { label: "socials", title: "where people already talk", to: "/contact/socials", description: "whatsapp (personal), signal and telegram as add-ons, kept in the same conversation history." },
+  { label: "compute", title: "where it works", to: "/device", description: "a persistent computer, a browser profile and a phone sidecar that keep its files and logins." },
+  { label: "environments", title: "what it runs in", to: "/environments", description: "browser use, computer use and phone use, on isolates, containers, gvisor or emulators." },
+  { label: "finance", title: "how it pays", to: "/finance", description: "coming soon. fiat first, with payments, receiving money and subscriptions." },
+] as const;
+
+const flow = [
+  ["reach", "a request arrives", "someone emails the agent, then calls its number to add a detail. it knows both are the same person."],
+  ["compute", "it does the work", "it opens its own computer, where yesterday's files and notes are still in place."],
+  ["browser", "it uses the web", "it signs in through its browser profile and fills in the forms the task needs."],
+  ["phone", "it clears the login check", "the code lands on its phone sidecar, so the sign-in finishes without asking you."],
+  ["a2a", "it brings in another agent", "it hands part of the job to a specialist agent and gets a finished result back."],
+  ["reach", "it reports back", "it replies on the channel you used, with the outcome and what it did."],
+] as const;
+
 function colorTokenAsHex(context: CanvasRenderingContext2D, tokenName: string): string | undefined {
   const tokenValue = getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
   if (!tokenValue) return undefined;
@@ -201,6 +219,74 @@ function Index() {
               </article>
             </Link>
           </div>
+        </div>
+      </section>
+      <section className="capability-section">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">[ the whole arena ]</p>
+              <h2 className="section-title">everything an agent needs to act on its own.</h2>
+            </div>
+            <p className="section-description">
+              autonomy breaks at the gaps: an agent that can think but cannot be called, sign in, open an app or
+              pay. agentry covers the whole field in one kit, not one piece at a time.
+            </p>
+          </div>
+          <div className="arena-grid">
+            {arena.map((area, index) => (
+              <Link key={area.title} to={area.to}>
+                <span>0{index + 1} / {area.label}</span>
+                <h3>{area.title}</h3>
+                <p>{area.description}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="capability-section">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">[ in the same go ]</p>
+              <h2 className="section-title">one task, start to finish, no handoff back to you.</h2>
+            </div>
+            <p className="section-description">
+              an illustrative errand. each step uses a different part of the kit, and the agent stays the same
+              agent throughout.
+            </p>
+          </div>
+          <ol className="flow-list">
+            {flow.map(([part, title, description]) => (
+              <li key={title}>
+                <span>{part}</span>
+                <div>
+                  <strong>{title}</strong>
+                  <p>{description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="arena-closing">
+            separate tools would need a person in the middle to carry context from one to the next. with one
+            identity behind every piece, the agent carries it itself.
+          </p>
+        </div>
+      </section>
+
+      <section className="channel-band">
+        <div className="container channel-band-inner">
+          <div>
+            <p className="eyebrow">one kit</p>
+            <h2 className="section-title">set up once. the agent takes it from there.</h2>
+          </div>
+          <Button asChild className="action-primary">
+            <Link to="/idkit">
+              explore the id kit
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
         </div>
       </section>
     </AgentryFrame>

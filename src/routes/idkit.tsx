@@ -6,6 +6,7 @@ import { AgentryFrame } from "@/components/agentry-frame";
 import { Button } from "@/components/ui/button";
 
 const sampleAgentId = "agentry:ava-01";
+const sampleAasn = "000 000 0146 · sample";
 
 export const Route = createFileRoute("/idkit")({
   component: IdKitPage,
@@ -83,6 +84,10 @@ function IdKitPage() {
               <span>agent id</span>
               <code>{sampleAgentId}</code>
             </div>
+            <div className="agent-id-line">
+              <span>aasn</span>
+              <code>{sampleAasn}</code>
+            </div>
 
             <div className="idkit-connections">
               <Link className="connection-row" to="/contact/a2a">
@@ -128,6 +133,48 @@ function IdKitPage() {
             <Button asChild variant="outline" className="action-secondary">
               <Link to="/contact">explore contact routes<ArrowRight aria-hidden="true" /></Link>
             </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="capability-section">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">[ one bundle, one number ]</p>
+              <h2 className="section-title">every kit gets an aasn.</h2>
+            </div>
+            <p className="section-description">
+              aasn stands for autonomous agent social number: one dedicated number for the whole bundle.
+            </p>
+          </div>
+          <div className="capability-grid">
+            <article>
+              <span className="capability-number">01</span>
+              <h3>a dedicated aasn</h3>
+              <p>
+                each bundle of contact routes, devices and environments is designated its own aasn. the inbox,
+                number, socials, a2a address and computer all resolve to that one agent.
+              </p>
+            </article>
+            <article>
+              <span className="capability-number">02</span>
+              <h3>ready for multi-agent systems</h3>
+              <span className="route-status roadmap-chip">later</span>
+              <p>
+                because every agent has its own aasn, several agents can later work in one system and still be
+                told apart, addressed and held to account one by one.
+              </p>
+            </article>
+            <article>
+              <span className="capability-number">03</span>
+              <h3>openid + oauth add-ons</h3>
+              <span className="route-status roadmap-chip">future versions</span>
+              <p>
+                future versions assign openid, oauth-able add-ons to apps, so a saas product can onboard an
+                agent through a sign-in it already understands.
+              </p>
+            </article>
           </div>
         </div>
       </section>

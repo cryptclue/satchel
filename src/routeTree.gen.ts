@@ -19,6 +19,7 @@ import { Route as IdkitRouteImport } from './routes/idkit'
 import { Route as ContactA2aRouteImport } from './routes/contact_.a2a'
 import { Route as ContactEmailRouteImport } from './routes/contact_.email'
 import { Route as ContactPhoneNumberRouteImport } from './routes/contact_.phone-number'
+import { Route as ContactSocialsRouteImport } from './routes/contact_.socials'
 import { Route as DeviceComputerRouteImport } from './routes/device_.computer'
 import { Route as DeviceIsolationRouteImport } from './routes/device_.isolation'
 import { Route as DeviceMobileRouteImport } from './routes/device_.mobile'
@@ -73,6 +74,11 @@ const ContactPhoneNumberRoute = ContactPhoneNumberRouteImport.update({
   path: '/contact/phone-number',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactSocialsRoute = ContactSocialsRouteImport.update({
+  id: '/contact_/socials',
+  path: '/contact/socials',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DeviceComputerRoute = DeviceComputerRouteImport.update({
   id: '/device_/computer',
   path: '/device/computer',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/contact/a2a': typeof ContactA2aRoute
   '/contact/email': typeof ContactEmailRoute
   '/contact/phone-number': typeof ContactPhoneNumberRoute
+  '/contact/socials': typeof ContactSocialsRoute
   '/device/computer': typeof DeviceComputerRoute
   '/device/isolation': typeof DeviceIsolationRoute
   '/device/mobile': typeof DeviceMobileRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/contact/a2a': typeof ContactA2aRoute
   '/contact/email': typeof ContactEmailRoute
   '/contact/phone-number': typeof ContactPhoneNumberRoute
+  '/contact/socials': typeof ContactSocialsRoute
   '/device/computer': typeof DeviceComputerRoute
   '/device/isolation': typeof DeviceIsolationRoute
   '/device/mobile': typeof DeviceMobileRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/contact_/a2a': typeof ContactA2aRoute
   '/contact_/email': typeof ContactEmailRoute
   '/contact_/phone-number': typeof ContactPhoneNumberRoute
+  '/contact_/socials': typeof ContactSocialsRoute
   '/device_/computer': typeof DeviceComputerRoute
   '/device_/isolation': typeof DeviceIsolationRoute
   '/device_/mobile': typeof DeviceMobileRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/contact/a2a'
     | '/contact/email'
     | '/contact/phone-number'
+    | '/contact/socials'
     | '/device/computer'
     | '/device/isolation'
     | '/device/mobile'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/contact/a2a'
     | '/contact/email'
     | '/contact/phone-number'
+    | '/contact/socials'
     | '/device/computer'
     | '/device/isolation'
     | '/device/mobile'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/contact_/a2a'
     | '/contact_/email'
     | '/contact_/phone-number'
+    | '/contact_/socials'
     | '/device_/computer'
     | '/device_/isolation'
     | '/device_/mobile'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   ContactA2aRoute: typeof ContactA2aRoute
   ContactEmailRoute: typeof ContactEmailRoute
   ContactPhoneNumberRoute: typeof ContactPhoneNumberRoute
+  ContactSocialsRoute: typeof ContactSocialsRoute
   DeviceComputerRoute: typeof DeviceComputerRoute
   DeviceIsolationRoute: typeof DeviceIsolationRoute
   DeviceMobileRoute: typeof DeviceMobileRoute
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactPhoneNumberRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact_/socials': {
+      id: '/contact_/socials'
+      path: '/contact/socials'
+      fullPath: '/contact/socials'
+      preLoaderRoute: typeof ContactSocialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/device_/computer': {
       id: '/device_/computer'
       path: '/device/computer'
@@ -306,6 +326,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactA2aRoute: ContactA2aRoute,
   ContactEmailRoute: ContactEmailRoute,
   ContactPhoneNumberRoute: ContactPhoneNumberRoute,
+  ContactSocialsRoute: ContactSocialsRoute,
   DeviceComputerRoute: DeviceComputerRoute,
   DeviceIsolationRoute: DeviceIsolationRoute,
   DeviceMobileRoute: DeviceMobileRoute,

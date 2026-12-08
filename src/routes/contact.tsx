@@ -30,21 +30,6 @@ const contactFeatures = [
   ],
 ] as const;
 
-const addOns = [
-  [
-    "whatsapp (personal)",
-    "a personal whatsapp account for the agent, linked as its own device. chats and media join the same contact history as its calls, texts and email.",
-  ],
-  [
-    "signal",
-    "a signal account for the agent, for the people who prefer to message there. it runs as its own registered account and device session.",
-  ],
-  [
-    "telegram",
-    "a telegram account for the agent, for direct messages and groups. conversations are tied back to the same person and the same identity.",
-  ],
-] as const;
-
 function ContactPage() {
   return (
     <AgentryFrame>
@@ -89,11 +74,11 @@ function ContactPage() {
                 <span className="contact-row-copy"><span>email</span><strong>ava@demo.agentry.dev</strong></span>
                 <ArrowUpRight className="row-arrow" aria-hidden="true" />
               </Link>
-              <div className="contact-row">
+              <Link className="contact-row" to="/contact/socials">
                 <span className="contact-row-icon" data-tone="signal"><MessageCircle aria-hidden="true" /></span>
-                <span className="contact-row-copy"><span>whatsapp (personal)</span><strong>same agent, its own account</strong></span>
+                <span className="contact-row-copy"><span>socials</span><strong>whatsapp (personal) · signal · telegram</strong></span>
                 <span className="route-status">add-on</span>
-              </div>
+              </Link>
               <Link className="contact-row" to="/contact/a2a">
                 <span className="contact-row-icon" data-tone="cyan"><Network aria-hidden="true" /></span>
                 <span className="contact-row-copy"><span>a2a / agent to agent</span><strong>agent://agentry/ava-01</strong></span>
@@ -128,49 +113,6 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="capability-section" id="add-ons">
-        <div className="container">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">[ add-ons ]</p>
-              <h2 className="section-title">messaging apps, added when you need them.</h2>
-            </div>
-            <p className="section-description">
-              these sit alongside the phone number and inbox instead of inside them. each one is its own account,
-              switched on per agent.
-            </p>
-          </div>
-          <div className="capability-grid">
-            {addOns.map(([title, description], index) => (
-              <article key={title}>
-                <span className="capability-number">0{index + 1}</span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="section-heading addon-subheading">
-            <div>
-              <h3 className="section-title">limited coverage.</h3>
-            </div>
-            <p className="section-description">available in a narrower form, and only with a setup you bring yourself.</p>
-          </div>
-          <div className="capability-grid">
-            <article>
-              <span className="capability-number">01</span>
-              <h3>imessage (email only)</h3>
-              <span className="route-status addon-chip">bring-your-own-apple-id</span>
-              <p>
-                the agent sends and receives imessages from an apple id email address, not a phone number. it pairs
-                with bring-your-own-mac, either a mac you own or a hosted mac instance, and uses bluebubbles under
-                the hood to carry the messages.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <section className="channel-band">
         <div className="container channel-band-inner">
           <div>
@@ -180,7 +122,7 @@ function ContactPage() {
           <div className="channel-list" aria-label="sample contact channels">
             <span><Phone aria-hidden="true" />voice</span>
             <span><Smartphone aria-hidden="true" />sms</span>
-            <span><MessageCircle aria-hidden="true" />whatsapp (personal)</span>
+            <span><MessageCircle aria-hidden="true" />socials</span>
             <span><AtSign aria-hidden="true" />email</span>
             <span><Network aria-hidden="true" />a2a</span>
           </div>
